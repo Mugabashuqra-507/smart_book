@@ -1,0 +1,88 @@
+﻿@model Project1.Models.Book
+
+@{
+    ViewBag.Title = "Add New Book";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow" style="border-color: #A19688;">
+                <div class="card-header text-white" style="background-color: #AFAA6F;">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Book</h3>
+                </div>
+                <div class="card-body" style="background-color: #FFFFFF;">
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    @using (Html.BeginForm("Create", "Books", FormMethod.Post, new { @class = "needs-validation" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Title, new { @class = "font-weight-bold", style = "color: #4B433A;" })
+                            @Html.TextBoxFor(model => model.Title, new { @class = "form-control", placeholder = "Enter book title", required = "required", style = "border-color: #A19688;" })
+                            @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Author, new { @class = "font-weight-bold", style = "color: #4B433A;" })
+                            @Html.TextBoxFor(model => model.Author, new { @class = "form-control", placeholder = "Enter author name", required = "required", style = "border-color: #A19688;" })
+                            @Html.ValidationMessageFor(model => model.Author, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Description, new { @class = "font-weight-bold", style = "color: #4B433A;" })
+                            @Html.TextAreaFor(model => model.Description, 3, 50, new { @class = "form-control", placeholder = "Short description of the book", style = "border-color: #A19688;" })
+                            @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Category, new { @class = "font-weight-bold", style = "color: #4B433A;" })
+                            @Html.DropDownListFor(model => model.Category,
+                                new SelectList(new[] { "Programming", "Technology", "Science", "Fiction", "Non-Fiction", "Business", "Self-Help", "Other" }),
+                                "-- Select Category --",
+                                new { @class = "form-control", style = "border-color: #A19688;" })
+                            @Html.ValidationMessageFor(model => model.Category, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CoverImageUrl, "Cover Image URL", new { @class = "font-weight-bold", style = "color: #4B433A;" })
+                            @Html.TextBoxFor(model => model.CoverImageUrl, new { @class = "form-control", placeholder = "https://example.com/image.jpg", style = "border-color: #A19688;" })
+                            <small class="form-text" style="color: #4B433A;">Optional: Enter a URL for the book cover image</small>
+                            @Html.ValidationMessageFor(model => model.CoverImageUrl, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Content, "Book Content", new { @class = "font-weight-bold", style = "color: #4B433A;" })
+                            @Html.TextAreaFor(model => model.Content, 10, 50, new { @class = "form-control", placeholder = "Enter the full content of the book...", style = "border-color: #A19688;" })
+                            @Html.ValidationMessageFor(model => model.Content, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-lg btn-block" style="background-color: #AFAA6F; color: #FFFFFF; border-color: #AFAA6F;">
+                                <i class="fas fa-check"></i> Add Book
+                            </button>
+                            @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-lg btn-block", style = "background-color: #A19688; color: #FFFFFF; border-color: #A19688;" })
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #DFD5C7;
+    }
+</style>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

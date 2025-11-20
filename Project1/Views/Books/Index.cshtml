@@ -1,0 +1,161 @@
+﻿@model IEnumerable<Project1.Models.Book>
+
+@{
+    ViewBag.Title = "Books Library";
+}
+
+<div class="container mt-4">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @ViewBag.Error
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+
+    <!-- Search Box -->
+    <div class="row mb-4">
+        <div class="col-md-10">
+            <form method="get" action="@Url.Action("Index", "Books")" class="form-inline">
+                <div class="input-group w-100">
+                    <input type="text" name="searchTerm" value="@ViewBag.SearchTerm"
+                           class="form-control form-control-lg"
+                           placeholder="Search books by title, author, or description..."
+                           style="border-color: #A19688;" />
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-lg" style="background-color: #4B433A; color: #FFFFFF; border-color: #4B433A;">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                        @if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+                        {
+                            <a href="@Url.Action("Index", "Books")" class="btn btn-lg" style="background-color: #A19688; color: #FFFFFF; border-color: #A19688;">
+                                <i class="fas fa-times"></i> Clear
+                            </a>
+                        }
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="col-md-2 text-right">
+            @Html.ActionLink("Add Book", "Create", null, new { @class = "btn btn-lg btn-block", style = "background-color: #AFAA6F; color: #FFFFFF; border-color: #AFAA6F;" })
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var book in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm book-card" style="border-color: #A19688;">
+                        @if (!string.IsNullOrEmpty(book.CoverImageUrl))
+                        {
+                            <img src="@book.CoverImageUrl" class="card-img-top" alt="@book.Title" style="height: 300px; object-fit: cover;">
+                        }
+                        else
+                        {
+                            <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 300px; background-color: #A19688; color: #FFFFFF;">
+                                <h1><i class="fas fa-book" style="font-size: 80px;"></i></h1>
+                            </div>
+                        }
+
+                        <div class="card-body" style="background-color: #FFFFFF;">
+                            <h5 class="card-title font-weight-bold" style="color: #4B433A;">@book.Title</h5>
+                            <p class="card-text">
+                                <small style="color: #4B433A;">
+                                    <i class="fas fa-user"></i> <strong>Author:</strong> @book.Author
+                                </small>
+                            </p>
+                            <p class="card-text" style="color: #4B433A;">@book.Description</p>
+
+                            @if (!string.IsNullOrEmpty(book.Category))
+                            {
+                                <span class="badge" style="background-color: #AFAA6F; color: #FFFFFF;">@book.Category</span>
+                            }
+
+                            <p class="card-text mt-2">
+                                <small style="color: #4B433A;">
+                                    <i class="fas fa-calendar"></i> @book.CreatedDate.ToString("MMM dd, yyyy")
+                                </small>
+                            </p>
+                        </div>
+
+                        <div class="card-footer" style="background-color: #FFFFFF; border-top: 1px solid #A19688;">
+                            <div class="btn-group w-100" role="group">
+                                @if (Session["UserId"] != null)
+                                {
+                                    @Html.ActionLink("View", "Details", new { id = book.BookId }, new { @class = "btn btn-sm", style = "background-color: #4B433A; color: #FFFFFF; border-color: #4B433A;" })
+                                }
+                                else
+                                {
+                                    <a href="@Url.Action("Login", "Account", new { returnUrl = Url.Action("Details", "Books", new { id = book.BookId }) })"
+                                       class="btn btn-sm"
+                                       style="background-color: #4B433A; color: #FFFFFF; border-color: #4B433A;"
+                                       title="Login to view details">
+                                        <i class="fas fa-lock"></i> View
+                                    </a>
+                                }
+                                @Html.ActionLink("Edit", "Edit", new { id = book.BookId }, new { @class = "btn btn-sm", style = "background-color: #AFAA6F; color: #FFFFFF; border-color: #AFAA6F;" })
+                                @Html.ActionLink("Delete", "Delete", new { id = book.BookId }, new { @class = "btn btn-sm", style = "background-color: #A19688; color: #FFFFFF; border-color: #A19688;" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <div class="empty-state">
+                <h1 class="display-1"><i class="fas fa-book-open" style="color: #A19688;"></i></h1>
+                <h3 style="color: #4B433A;">No Books Found</h3>
+                <p style="color: #4B433A;">
+                    @if (!string.IsNullOrEmpty(ViewBag.SearchTerm))
+                    {
+                        <span>No books match your search term "@ViewBag.SearchTerm"</span>
+                    }
+                    else
+                    {
+                        <span>Your library is empty. Add some books to get started!</span>
+                    }
+                </p>
+                @Html.ActionLink("Add Your First Book", "Create", null, new { @class = "btn btn-lg mt-3", style = "background-color: #AFAA6F; color: #FFFFFF; border-color: #AFAA6F;" })
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        background-color: #DFD5C7;
+    }
+
+    .book-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 8px;
+        overflow: hidden;
+        background-color: #FFFFFF;
+    }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(75, 67, 58, 0.3) !important;
+        }
+
+    .empty-state {
+        padding: 40px;
+    }
+</style>

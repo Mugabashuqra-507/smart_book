@@ -1,0 +1,290 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - SmartBook Library</title>
+
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            background-color: #DFD5C7;
+            min-height: 100vh;
+            padding-bottom: 50px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 70px; /* Add padding to prevent content from going under sticky navbar */
+        }
+
+        .navbar {
+            background-color: #4B433A !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: fixed; /* Make navbar sticky */
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030; /* Ensure navbar stays on top */
+        }
+
+        .navbar .container {
+            max-width: 100%; /* Full width container */
+            padding-left: 30px;
+            padding-right: 30px;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FFFFFF !important;
+            margin-right: auto; /* Push to extreme left */
+        }
+
+            .navbar-brand:hover {
+                color: #AFAA6F !important;
+            }
+
+        .navbar-collapse {
+            justify-content: flex-end; /* Push nav items to extreme right */
+        }
+
+        .main-content {
+            background: #FFFFFF;
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(75, 67, 58, 0.2);
+        }
+
+        footer {
+            background-color: #4B433A;
+            color: #FFFFFF;
+            padding: 20px 0;
+            margin-top: 50px;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background-color: #4B433A;
+            border-color: #4B433A;
+        }
+
+            .btn-primary:hover {
+                background-color: #3a342d;
+                border-color: #3a342d;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(75, 67, 58, 0.3);
+            }
+
+        .btn-success {
+            background-color: #AFAA6F;
+            border-color: #AFAA6F;
+        }
+
+            .btn-success:hover {
+                background-color: #9d9560;
+                border-color: #9d9560;
+            }
+
+        .btn-warning {
+            background-color: #AFAA6F;
+            border-color: #AFAA6F;
+            color: white;
+        }
+
+            .btn-warning:hover {
+                background-color: #9d9560;
+                border-color: #9d9560;
+                color: white;
+            }
+
+        .btn-danger {
+            background-color: #A19688;
+            border-color: #A19688;
+        }
+
+            .btn-danger:hover {
+                background-color: #8d8275;
+                border-color: #8d8275;
+            }
+
+        .navbar-nav .nav-link {
+            color: #FFFFFF !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+            .navbar-nav .nav-link:hover {
+                color: #AFAA6F !important;
+                transform: translateY(-2px);
+            }
+
+        .dropdown-menu {
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #FFFFFF;
+            border: 1px solid #A19688;
+        }
+
+        .dropdown-item {
+            color: #4B433A;
+        }
+
+            .dropdown-item:hover {
+                background-color: #DFD5C7;
+                color: #4B433A;
+            }
+
+        .card {
+            border-radius: 8px;
+            border: 1px solid #A19688;
+        }
+
+        .card-header {
+            border-radius: 8px 8px 0 0 !important;
+        }
+
+        .text-primary {
+            color: #4B433A !important;
+        }
+
+        .badge-info {
+            background-color: #AFAA6F;
+        }
+
+        .text-muted {
+            color: #DFD5C7 !important;
+        }
+
+        /* Responsive adjustments */
+        media (max-width: 991px) {
+            body {
+                padding-top: 60px;
+            }
+
+            .navbar .container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .navbar-collapse {
+                margin-top: 10px;
+            }
+        }
+    </style>
+
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="@Url.Action("Index", "Books")">
+                📚 SmartBook Library
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Books")">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Create", "Books")">
+                            <i class="fas fa-plus-circle"></i> Add Book
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown">
+                            <i class="fas fa-list"></i> Categories
+                        </a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="@Url.Action("Category", "Books", new { category = "Programming" })">Programming</a>
+                            <a class="dropdown-item" href="@Url.Action("Category", "Books", new { category = "Technology" })">Technology</a>
+                            <a class="dropdown-item" href="@Url.Action("Category", "Books", new { category = "Science" })">Science</a>
+                            <a class="dropdown-item" href="@Url.Action("Category", "Books", new { category = "Fiction" })">Fiction</a>
+                            <a class="dropdown-item" href="@Url.Action("Category", "Books", new { category = "Business" })">Business</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="@Url.Action("Index", "Books")">All Books</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("About", "Home")">
+                            <i class="fas fa-info-circle"></i> About
+                        </a>
+                    </li>
+                    @if (Session["UserId"] != null)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Favorites", "Books")">
+                                <i class="fas fa-heart"></i> My Favorites
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown">
+                                <i class="fas fa-user-circle"></i> @Session["Username"]
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-user"></i> Profile
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="@Url.Action("Logout", "Account")">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </a>
+                            </div>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Login", "Account")">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn text-white ml-2" style="background-color: #AFAA6F; border-color: #AFAA6F;" href="@Url.Action("Register", "Account")">
+                                <i class="fas fa-user-plus"></i> Register
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">
+                &copy; @DateTime.Now.Year - SmartBook Library | Built with ASP.NET MVC
+            </p>
+            <p class="mb-0" style="color: #DFD5C7;">
+                <small>Manage your digital book collection with ease</small>
+            </p>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

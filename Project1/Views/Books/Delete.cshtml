@@ -1,0 +1,95 @@
+﻿@model Project1.Models.Book
+
+@{
+    ViewBag.Title = "Delete Book";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3><i class="fas fa-trash-alt"></i> Delete Book</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning" role="alert">
+                        <h4 class="alert-heading"><i class="fas fa-exclamation-triangle"></i> Warning!</h4>
+                        <p>Are you sure you want to delete this book? This action cannot be undone.</p>
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            @if (!string.IsNullOrEmpty(Model.CoverImageUrl))
+                            {
+                                <img src="@Model.CoverImageUrl" class="img-fluid rounded shadow" alt="@Model.Title">
+                            }
+                            else
+                            {
+                                <div class="text-center bg-secondary text-white p-5 rounded" style="height: 300px; display: flex; align-items: center; justify-content: center;">
+                                    <h1><i class="fas fa-book" style="font-size: 80px;"></i></h1>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="col-md-8">
+                            <h4 class="text-danger">Book Details:</h4>
+                            <hr />
+
+                            <dl class="row">
+                                <dt class="col-sm-4"><i class="fas fa-book"></i> Title:</dt>
+                                <dd class="col-sm-8">@Model.Title</dd>
+
+                                <dt class="col-sm-4"><i class="fas fa-user"></i> Author:</dt>
+                                <dd class="col-sm-8">@Model.Author</dd>
+
+                                @if (!string.IsNullOrEmpty(Model.Description))
+                                {
+                                    <dt class="col-sm-4"><i class="fas fa-align-left"></i> Description:</dt>
+                                    <dd class="col-sm-8">@Model.Description</dd>
+                                }
+
+                                @if (!string.IsNullOrEmpty(Model.Category))
+                                {
+                                    <dt class="col-sm-4"><i class="fas fa-tag"></i> Category:</dt>
+                                    <dd class="col-sm-8">
+                                        <span class="badge badge-info">@Model.Category</span>
+                                    </dd>
+                                }
+
+                                <dt class="col-sm-4"><i class="fas fa-calendar"></i> Created:</dt>
+                                <dd class="col-sm-8">@Model.CreatedDate.ToString("MMMM dd, yyyy")</dd>
+
+                                @if (Model.UpdatedDate.HasValue)
+                                {
+                                    <dt class="col-sm-4"><i class="fas fa-edit"></i> Last Updated:</dt>
+                                    <dd class="col-sm-8">@Model.UpdatedDate.Value.ToString("MMMM dd, yyyy")</dd>
+                                }
+                            </dl>
+                        </div>
+                    </div>
+
+                    @using (Html.BeginForm("Delete", "Books", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.BookId)
+
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-danger btn-lg btn-block">
+                                <i class="fas fa-check"></i> Yes, Delete This Book
+                            </button>
+                            @Html.ActionLink("No, Keep This Book", "Details", new { id = Model.BookId }, new { @class = "btn btn-success btn-lg btn-block" })
+                            @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary btn-lg btn-block" })
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
